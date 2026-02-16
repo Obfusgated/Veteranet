@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  php-fpm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "9000:9000"
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared
+    restart: unless-stopped
+    command: tunnel run
+    environment:
+      - TUNNEL_TOKEN=${CLOUDFLARE_TUNNEL_TOKEN:-eyJhIjoiN2MxNTI3ODk2ZjU4OGIzMWM3Zjc1YTIxY2UyYjgwMzYiLCJ0IjoiMjE5MTVmM2EtYTdiOC00MDI2LWI4ZjQtMTRkMjBmMDZkMGRhIiwicyI6IllUVTVZV1ZtWkdJdE5qVmtZeTAwTWpKaUxXSmpZbVF0WmpObE5EaGpNek5tWVRVMiJ9}
+    network_mode: host
